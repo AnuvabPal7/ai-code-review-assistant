@@ -4,6 +4,25 @@ An AI-powered full-stack web application that helps developers and students revi
 
 **Live demo:** https://ai-code-review-assistant-lemon-one.vercel.app
 
+## Screenshots
+
+### Review Dashboard
+Search and filter past reviews by score, and open detailed findings.
+
+![Review Dashboard](screenshots/dashboard.jpg)
+
+### AI Code Review
+Compiler check, static analysis and AI findings, with guiding questions for logical bugs.
+
+![AI Code Review](screenshots/feature.jpg)
+
+### Protected API
+Requests without a valid JWT are rejected with a 401 error.
+
+![Protected API](screenshots/protected-api.png)
+
+---
+
 ## Features
 
 - **Authentication** — Register, login, update profile, change password (JWT-based)
