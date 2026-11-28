@@ -10,7 +10,7 @@ An AI-powered full-stack web application that helps developers and students revi
 - **Code Submission** — Upload a `.java` file or paste code directly into the browser
 - **Real Compiler Validation** — Code is checked with `javac` before analysis, so invalid/garbage input is rejected with the actual compiler error, not a confusing AI response
 - **Static Analysis** — Checkstyle, PMD, and SpotBugs run automatically, with results translated into beginner-friendly explanations
-- **AI Code Review** — Powered by Groq (Llama 3.3 70B), flags bugs, security issues, performance problems, and style improvements
+- **AI Code Review** — Powered by a Groq-hosted LLM, flags bugs, security issues, performance problems, and style improvements
   - For logical bugs specifically, the AI asks a guiding question instead of revealing the fix directly (e.g. *"What happens if the array is empty?"*) — designed to help the developer discover the issue themselves
 - **Complexity Analysis** — Classes, methods, lines of code, cyclomatic complexity, average method length, maintainability index, plus an AI-estimated Big-O time complexity with reasoning
 - **Documentation Generator** — AI-generated class summary and per-method documentation on demand
@@ -23,9 +23,9 @@ An AI-powered full-stack web application that helps developers and students revi
 - Java 21, Spring Boot 3.5
 - Spring Security + JWT authentication
 - Spring Data JPA / Hibernate
-- PostgreSQL (hosted on Supabase, pooled connection)
+- PostgreSQL (hosted on Neon, pooled connection)
 - Checkstyle, PMD, SpotBugs for static analysis
-- Groq API (Llama 3.3 70B Versatile) for AI review and documentation generation
+- Groq API for AI review and documentation generation
 - iText 7 for PDF report generation
 
 **Frontend**
@@ -65,14 +65,15 @@ ai-code-review-assistant/
 
 ### Backend
 
-Prerequisites: Java 21, Maven, a PostgreSQL database (or a free Supabase project).
+Prerequisites: Java 21, Maven, a PostgreSQL database (or a free Neon project).
 
 1. Clone the repository
 2. Set the following environment variables:
    - `CRA_DB_PASSWORD` — your database password
    - `JWT_SECRET` — any long random string used to sign auth tokens
    - `GROQ_API_KEY` — your Groq API key ([console.groq.com](https://console.groq.com))
-3. Update `src/main/resources/application.yml` with your database connection details if not using the same Supabase project
+   - `GROQ_MODEL` — optional, the Groq model ID to use (see [console.groq.com/docs/models](https://console.groq.com/docs/models))
+3. Update `src/main/resources/application.yml` with your database connection details if not using the same Neon project
 4. Run:
    ```
    mvn clean install

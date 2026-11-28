@@ -35,7 +35,7 @@ app:
 groq:
   api:
     key: ${GROQ_API_KEY}
-    model: llama-3.3-70b-versatile
+    model: ${GROQ_MODEL:openai/gpt-oss-120b}
 
 spotbugs:
   home: ${SPOTBUGS_HOME:D:\tools\spotbugs-4.8.6}
